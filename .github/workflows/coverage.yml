@@ -1,0 +1,45 @@
+name: Coverage Check (KN-41_3_laba)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "KN-41_3_laba/**"
+      - ".github/workflows/coverage.yml"
+  pull_request:
+    paths:
+      - "KN-41_3_laba/**"
+      - ".github/workflows/coverage.yml"
+  workflow_dispatch:
+
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: KN-41_3_laba
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov coverage
+
+      - name: Run tests with branch coverage and minimum threshold
+        run: |
+          pytest --cov=app --cov-branch --cov-report=term-missing --cov-report=xml --cov-fail-under=90 -v
+
+      - name: Upload coverage XML artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml-report
+          path: KN-41_3_laba/coverage.xml
