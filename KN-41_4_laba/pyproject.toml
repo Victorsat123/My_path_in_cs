@@ -1,0 +1,33 @@
+[project]
+name = "kn-41-4-laba-integration-testing"
+version = "0.1.0"
+description = "Лабораторна робота №4 (КН-41): Інтеграційне тестування Flask, SQLite та JSON"
+requires-python = ">=3.10"
+dependencies = [
+    "flask>=3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "coverage>=7.6",
+    "pytest-cov>=5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
+markers = [
+    "integration: інтеграційні тести (Flask + SQLite + JSON)",
+]
+
+[tool.coverage.run]
+source = ["."]
+branch = true
+
+[tool.coverage.report]
+omit = [
+    "test_*.py",
+    "*/tests/*",
+    "*/.venv/*",
+]
