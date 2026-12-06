@@ -1,0 +1,28 @@
+# Workflow для запуску за розкладом (Cron: щосереди о 14:30 UTC) + можливість разового ручного запуску
+name: Scheduled Weekly Check (KN-41_5_laba)
+
+on:
+  schedule:
+    # Щосереди о 14:30 UTC (перевірено на https://crontab.guru/#30_14_*_*_3)
+    - cron: "30 14 * * 3"
+  workflow_dispatch:
+
+jobs:
+  weekly_check:
+    name: Weekly Environment & Lab Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Print run info and execute lab script
+        run: |
+          python --version
+          python -c "import datetime; print('Scheduled run UTC:', datetime.datetime.now(datetime.timezone.utc).isoformat())"
+          python ./KN-41_3_laba/app.py

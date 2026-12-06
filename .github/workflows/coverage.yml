@@ -43,3 +43,9 @@ jobs:
         with:
           name: coverage-xml-report
           path: KN-41_3_laba/coverage.xml
+
+      - name: Upload Coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: KN-41_3_laba/coverage.xml
+          fail_ci_if_error: false

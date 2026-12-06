@@ -1,0 +1,52 @@
+# Workflow створено на базі шаблону "Python application" та доповнено запуском попередніх лабораторних робіт
+name: Python Application CI (KN-41_5_laba)
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_and_run:
+    name: Build, Run Previous Lab & Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Крок 1: завантажуємо код репозиторію у runner
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Крок 2: встановлюємо інтерпретатор Python
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Крок 3: встановлюємо необхідні залежності для тестів і перевірки workflow
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-cov coverage flask pyyaml
+
+      # Крок 4 (⭐): запускаємо Python-програму з попередньої лабораторної роботи
+      - name: Run Python script from previous lab (KN-41_3_laba)
+        run: |
+          python ./KN-41_3_laba/app.py
+
+      # Крок 5: запускаємо автотести попередніх лабораторних та валідатор workflow
+      - name: Run KN-41_3_laba tests
+        working-directory: KN-41_3_laba
+        run: pytest test_app.py -v
+
+      - name: Run KN-41_4_laba integration tests
+        working-directory: KN-41_4_laba
+        run: pytest test_app.py -v
+
+      - name: Validate GitHub Actions workflows (KN-41_5_laba)
+        working-directory: KN-41_5_laba
+        run: pytest test_workflows.py -v

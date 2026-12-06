@@ -1,0 +1,70 @@
+# Workflow з ручним запуском (workflow_dispatch), вхідними параметрами, кількома jobs та умовами if
+name: Manual Workflow (KN-41_5_laba)
+
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "Ім'я користувача для привітання (Executer — пропустити персональне привітання)"
+        default: "Executer"
+        required: true
+        type: string
+      run_tests:
+        description: "Запустити автотести лабораторної №3?"
+        default: true
+        required: false
+        type: boolean
+
+jobs:
+  greet_and_info:
+    name: Greeting & Python Info
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Умовний крок: виконується лише тоді, коли передано ім'я, відмінне від Executer
+      - name: Send personalized greeting
+        if: ${{ inputs.name != 'Executer' }}
+        env:
+          USER_NAME: ${{ inputs.name }}
+        run: echo "Hello, $USER_NAME! Welcome to GitHub Actions."
+
+      # Альтернативний умовний крок: виконується для значення за замовчуванням Executer
+      - name: Default executor message
+        if: ${{ inputs.name == 'Executer' }}
+        run: echo "Running as default Executer (personalized greeting skipped)."
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run lab script & print UTC timestamp
+        run: |
+          python --version
+          python -c "import datetime; print('Workflow started at (UTC):', datetime.datetime.now(datetime.timezone.utc).isoformat())"
+          python ./KN-41_3_laba/app.py
+
+  run_lab_tests:
+    name: Conditional Lab Tests Job
+    runs-on: ubuntu-latest
+    # Умова на рівні job: виконується лише якщо параметр run_tests == true
+    if: ${{ inputs.run_tests }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        run: pip install pytest pytest-cov coverage
+
+      - name: Run KN-41_3_laba pytest suite
+        working-directory: KN-41_3_laba
+        run: pytest test_app.py -v
