@@ -1,0 +1,424 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+/* Brand */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand__indicator {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  background-color: v.$color-primary;
+  border-radius: 4px;
+  transform: rotate(45deg);
+  transition: transform 0.25s ease;
+
+  .brand:hover & {
+    transform: rotate(90deg) scale(1.1);
+  }
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand__title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: v.$color-text;
+}
+
+.brand__slogan {
+  font-size: 0.85rem;
+  color: v.$color-muted;
+}
+
+/* Navigation Links */
+.nav__link {
+  padding-block: v.$space-xs;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: v.$color-text;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  &:hover,
+  &--active {
+    color: v.$color-primary;
+    border-bottom-color: v.$color-primary;
+  }
+}
+
+/* Buttons */
+.btn {
+  @include m.flex-center;
+  display: inline-flex;
+  padding: 12px 24px;
+  border: none;
+  border-radius: v.$radius;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+
+  &--primary {
+    background-color: v.$color-primary;
+    color: v.$color-white;
+
+    &:hover {
+      background-color: v.$color-primary-dark;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* Cards */
+.card {
+  @include m.card-surface;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.monitoring-card__label {
+  font-size: 0.8rem;
+  color: v.$color-muted;
+  margin-bottom: v.$space-xs;
+}
+
+.monitoring-card__value {
+  font-size: 1.25rem;
+  color: v.$color-text;
+  margin-bottom: v.$space-sm;
+
+  &--sm {
+    font-size: 1.05rem;
+    margin-bottom: 0;
+  }
+}
+
+.monitoring-card__note {
+  font-size: 0.8rem;
+  color: v.$color-muted;
+}
+
+.service-card {
+  h3 {
+    font-size: 1.02rem;
+    margin-bottom: v.$space-sm;
+  }
+
+  p {
+    font-size: 0.9rem;
+    color: v.$color-muted;
+    margin-bottom: 0;
+  }
+}
+
+.status-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+
+  &--normal {
+    background-color: v.$color-success-bg;
+    color: v.$color-success;
+  }
+}
+
+/* Warning Banner */
+.warning {
+  width: 100%;
+  margin-top: v.$space-xl;
+  padding: v.$space-lg;
+  background-color: v.$color-danger-bg;
+  border: 1px solid v.$color-danger-border;
+  border-radius: 8px;
+
+  h2 {
+    margin: 0;
+    color: v.$color-danger;
+    font-size: 1.2rem;
+  }
+}
+
+.warning__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$space-sm;
+  margin-bottom: v.$space-sm;
+}
+
+.warning__badge {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: v.$color-white;
+  background-color: v.$color-danger;
+  border-radius: 4px;
+}
+
+.warning__text {
+  margin-bottom: 0;
+  color: #2c1616;
+  overflow-wrap: break-word;
+}
+
+/* Responsive Table */
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    background-color: v.$color-white;
+  }
+
+  th,
+  td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid v.$color-border;
+    font-size: 0.92rem;
+  }
+
+  th {
+    background-color: v.$color-table-head;
+    font-weight: 600;
+  }
+}
+
+.text-danger {
+  color: v.$color-danger;
+  font-weight: 600;
+}
+
+.text-success {
+  color: v.$color-success;
+  font-weight: 600;
+}
+
+/* Form Controls */
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.req {
+  color: v.$color-danger;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfdbe6;
+  border-radius: v.$radius;
+  background-color: v.$color-white;
+  color: v.$color-text;
+  font-size: 0.92rem;
+
+  &:focus {
+    outline: none;
+    border-color: v.$color-primary;
+  }
+}
+
+.form textarea {
+  min-height: 124px;
+  resize: vertical;
+}
+
+/* Footer Details */
+.footer__title {
+  display: block;
+  color: v.$color-white;
+  margin-bottom: v.$space-xs;
+}
+
+.footer__slogan {
+  margin-bottom: 0;
+  font-size: 0.85rem;
+  color: #a9b8c6;
+}
+
+.footer__nav a {
+  font-size: 0.85rem;
+  color: #e4ebf1;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.footer__copy {
+  margin-bottom: 0;
+  font-size: 0.78rem;
+  color: #9cb0c2;
+}
+
+/* Lab 6: Active Sensors & Filters */
+.active-sensors {
+  padding: v.$space-lg;
+  background-color: v.$color-white;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+
+  h2 {
+    margin-bottom: 6px;
+  }
+}
+
+.sensor-filters {
+  padding: v.$space-md;
+  margin-bottom: v.$space-md;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+}
+
+.sensor-filters__controls {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    align-items: flex-end;
+    gap: v.$space-lg;
+  }
+}
+
+.sensor-filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+
+  span {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  select {
+    padding: 8px 12px;
+    border: 1px solid #cfdbe6;
+    border-radius: v.$radius;
+    background-color: v.$color-white;
+    color: v.$color-text;
+  }
+}
+
+.sensor-filters__checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: v.$space-sm;
+  padding-bottom: 8px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sensor-filters__hint {
+  margin: v.$space-sm 0 0;
+  font-size: 0.8rem;
+  color: v.$color-muted;
+}
+
+.sensor-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.sensor-card {
+  gap: 6px;
+  background-color: v.$color-white;
+  border-left: 4px solid v.$color-border;
+
+  &--normal {
+    border-left-color: v.$color-success;
+  }
+
+  &--warning {
+    border-left-color: v.$color-warning;
+  }
+
+  &--critical {
+    border-left-color: v.$color-danger;
+  }
+}
+
+.sensor-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: v.$space-sm;
+  margin-bottom: v.$space-xs;
+}
+
+.sensor-card__id {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.sensor-card__meta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: v.$color-muted;
+}
+
+.sensor-card__level {
+  margin: v.$space-xs 0 0;
+  font-size: 0.92rem;
+}
+
+.sensor-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+
+  &--normal {
+    background-color: v.$color-success-bg;
+    color: v.$color-success;
+  }
+
+  &--warning {
+    background-color: v.$color-warning-bg;
+    color: v.$color-warning;
+  }
+
+  &--critical {
+    background-color: v.$color-danger-bg;
+    color: v.$color-danger;
+  }
+}
