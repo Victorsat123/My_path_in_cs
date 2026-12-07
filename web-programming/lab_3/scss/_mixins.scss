@@ -1,0 +1,32 @@
+@use "variables" as v;
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin container {
+  width: min(100% - 32px, v.$container-max);
+  margin-inline: auto;
+}
+
+@mixin card-surface {
+  padding: v.$space-md;
+  background-color: v.$color-card-bg;
+  border: 1px solid v.$color-border;
+  border-radius: 8px;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+
+  &:hover {
+    border-color: v.$color-primary;
+    box-shadow: 0 6px 16px rgba(20, 33, 61, 0.08);
+    transform: translateY(-2px);
+  }
+}

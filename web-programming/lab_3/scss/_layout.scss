@@ -1,0 +1,196 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+.container {
+  @include m.container;
+}
+
+.section {
+  margin-top: v.$space-xl;
+}
+
+.section__subtitle {
+  color: v.$color-muted;
+  margin-bottom: v.$space-md;
+}
+
+/* Header & Navigation (Flexbox Mobile First) */
+.header {
+  border-bottom: 1px solid v.$color-border;
+  background-color: v.$color-white;
+  padding-block: v.$space-md;
+}
+
+.header__inner {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: v.$space-lg;
+  }
+}
+
+/* Hero (CSS Grid Mobile First) */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-lg;
+  margin-top: v.$space-lg;
+  padding: v.$space-lg;
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-lg;
+
+  h1 {
+    font-size: clamp(1.65rem, 4vw, 2.5rem);
+    margin-bottom: v.$space-md;
+  }
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: v.$space-xl;
+  }
+}
+
+.hero__content,
+.hero__image {
+  min-width: 0;
+}
+
+.hero__lead {
+  color: v.$color-muted;
+  margin-bottom: v.$space-md;
+}
+
+.hero__image img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* Monitoring Grid: 1 -> 2 -> 5 cols */
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Services Grid: 1 -> 2 -> 4 cols */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Order Form Grid: 1 -> 2 cols -> 2fr 1fr */
+.form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-template-columns: 2fr 1fr;
+    align-items: start;
+  }
+}
+
+.form__fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: v.$space-md;
+
+  @include m.respond-to(v.$bp-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form__description {
+  @include m.respond-to(v.$bp-tablet) {
+    grid-column: 1 / -1;
+  }
+
+  @include m.respond-to(v.$bp-desktop) {
+    grid-column: auto;
+  }
+}
+
+.form__actions {
+  @include m.respond-to(v.$bp-desktop) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Footer (Flexbox Mobile First) */
+.footer {
+  margin-top: v.$space-xl;
+  padding-block: v.$space-lg;
+  background-color: v.$color-footer;
+  color: #d8e1e8;
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-lg;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.footer__right {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  @include m.respond-to(v.$bp-tablet) {
+    align-items: flex-end;
+  }
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+
+  @include m.respond-to(v.$bp-tablet) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: v.$space-md;
+  }
+}
